@@ -19,7 +19,12 @@ import (
 func main() {
 	cli := gc.New()
 
-	// Busca geral (filmes, séries e canais)
+	// Busca já em JSON, com sinopse de cada resultado
+	saida, err := cli.BuscarJSON(context.Background(), "duna",
+		gc.OpcoesBusca{ComDetalhes: true})
+	fmt.Println(string(saida))
+
+	// Busca geral tipada (filmes, séries e canais)
 	itens, err := cli.Buscar(context.Background(), "duna", gc.OpcoesBusca{})
 	if err != nil {
 		panic(err)
@@ -44,7 +49,10 @@ func main() {
 
 ## O que tem
 
-- `Buscar(ctx, termo, OpcoesBusca{Tipo, Pagina})` → `[]Item`
+- `BuscarJSON(ctx, termo, OpcoesBusca{ComDetalhes: true})` → JSON com
+  título, sinopse, pôster, qualidade e categoria de cada resultado
+- `Buscar(ctx, termo, OpcoesBusca{Tipo, Pagina, ComDetalhes})` → `[]Item`
+  (`ComDetalhes` preenche a `Sinopse` de cada filme/série)
 - `Filme(ctx, id)` / `Serie(ctx, id)` → `*Detalhe` (título, sinopse, pôster)
 - `Novos(ctx, categoria)` → lançamentos
 - `Item` traz tipo, título, ID, URL, pôster, qualidade, categoria e,

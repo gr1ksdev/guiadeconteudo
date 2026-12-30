@@ -22,13 +22,10 @@ func main() {
 	defer cancel()
 
 	cli := gc.New()
-	itens, err := cli.Buscar(ctx, termo, gc.OpcoesBusca{})
+	saida, err := cli.BuscarJSON(ctx, termo, gc.OpcoesBusca{ComDetalhes: true})
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	for _, item := range itens {
-		fmt.Printf("[%s] %s (%s) %s\n", item.Tipo, item.Titulo, item.Qualidade, item.URL)
-	}
-	fmt.Printf("\n%d resultados para %q\n", len(itens), termo)
+	fmt.Println(string(saida))
 }

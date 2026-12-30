@@ -26,13 +26,10 @@ func clienteTeste(t *testing.T, handler http.HandlerFunc) *Cliente {
 	t.Helper()
 	srv := httptest.NewServer(handler)
 	t.Cleanup(srv.Close)
-	c := New()
-	c.base = srv.URL
-	return c
+	return New(ComBaseURL(srv.URL), ComCacheTTL(0))
 }
 
 func TestBuscar(t *testing.T) {
-	CacheTTL = 0
 	c := clienteTeste(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/search" || r.URL.Query().Get("search") != "duna" {
 			t.Errorf("rota inesperada: %s", r.URL)
@@ -64,7 +61,6 @@ func TestBuscar(t *testing.T) {
 }
 
 func TestFilmeDetalhe(t *testing.T) {
-	CacheTTL = 0
 	c := clienteTeste(t, func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`<title>DUNA | Guia</title>
 			<meta property="og:description" content="Paul Atreides em Arrakis.">
